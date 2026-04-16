@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://softwareboutique42.github.io/peace-plan/sitemap.xml

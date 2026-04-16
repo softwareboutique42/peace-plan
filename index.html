@@ -1,0 +1,809 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Engineering Peace: A Plan to End the Russia-Ukraine War</title>
+  <meta name="description" content="A structured proposal to end the Russia-Ukraine war through a UN-backed ceasefire, democratic referendums, and a neutral innovation hub that funds Ukraine's reconstruction.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://softwareboutique42.github.io/peace-plan/">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="What if we could engineer peace? | A Ukraine War Exit Plan">
+  <meta property="og:description" content="Four phases: ceasefire, referendum, state formation, and a geopolitically neutral tech hub. A thought experiment on the only exit left.">
+  <meta property="og:url" content="https://softwareboutique42.github.io/peace-plan/">
+  <meta property="og:site_name" content="Engineering Peace">
+  <meta property="og:locale" content="en_US">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="What if we could engineer peace? | A Ukraine War Exit Plan">
+  <meta name="twitter:description" content="Four phases: ceasefire, referendum, state formation, and a geopolitically neutral tech hub.">
+
+  <!-- Favicon (inline SVG emoji, zero extra files) -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🕊️</text></svg>">
+
+  <!-- JSON-LD Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Engineering Peace: A Plan to End the Russia-Ukraine War",
+    "description": "A structured proposal using ceasefire, referendum, neutral state formation, and an innovation hub to end the war.",
+    "datePublished": "2026-04-16",
+    "inLanguage": "en",
+    "url": "https://softwareboutique42.github.io/peace-plan/"
+  }
+  </script>
+
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Space+Mono:wght@400;700&family=Sora:wght@300;400;600;700&display=swap');
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Playfair Display', Georgia, serif;
+      background: #0a0a0f;
+      color: #e8e6e1;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+    ::-webkit-scrollbar { width: 4px; }
+    ::-webkit-scrollbar-track { background: #0a0a0f; }
+    ::-webkit-scrollbar-thumb { background: #333; border-radius: 2px; }
+
+    /* ---- Keyframes ---- */
+    @keyframes pulse {
+      0%, 100% { opacity: 0.4; }
+      50% { opacity: 1; }
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-12px); }
+    }
+    @keyframes scanline {
+      0% { top: -10%; }
+      100% { top: 110%; }
+    }
+    @keyframes grain {
+      0%, 100% { transform: translate(0, 0); }
+      10%  { transform: translate(-2%, -2%); }
+      30%  { transform: translate(1%, -1%); }
+      50%  { transform: translate(-1%, 2%); }
+      70%  { transform: translate(3%, 1%); }
+      90%  { transform: translate(2%, -3%); }
+    }
+    @keyframes heroFadeIn {
+      from { opacity: 0; transform: translateY(40px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ---- Utilities ---- */
+    .glass-card {
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      backdrop-filter: blur(10px);
+      border-radius: 16px;
+    }
+    .gradient-text {
+      background-clip: text;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .label-mono {
+      font-family: 'Space Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 5px;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+
+    /* ---- FadeSection system ---- */
+    [data-fade] {
+      opacity: 0;
+      transition: all 0.9s cubic-bezier(0.22, 1, 0.36, 1) var(--delay, 0s);
+    }
+    [data-fade][data-direction="up"]    { transform: translateY(60px); }
+    [data-fade][data-direction="left"]  { transform: translateX(-60px); }
+    [data-fade][data-direction="right"] { transform: translateX(60px); }
+    [data-fade][data-direction="none"]  { transform: translateY(30px); }
+    [data-fade].visible { opacity: 1; transform: translate(0, 0); }
+
+    /* ---- Grain overlay ---- */
+    .grain-overlay {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 9999;
+      opacity: 0.5;
+      animation: grain 8s steps(10) infinite;
+    }
+
+    /* ---- Hero ---- */
+    .hero {
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+      padding: 0 24px;
+    }
+    .hero-grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(78, 205, 196, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(78, 205, 196, 0.05) 1px, transparent 1px);
+      background-size: 60px 60px;
+      will-change: transform;
+    }
+    .hero-scanline {
+      position: absolute;
+      left: 0;
+      width: 100%;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, rgba(78, 205, 196, 0.15), transparent);
+      animation: scanline 4s linear infinite;
+    }
+    .hero-content {
+      text-align: center;
+      position: relative;
+      z-index: 2;
+      animation: heroFadeIn 1.2s cubic-bezier(0.22, 1, 0.36, 1) 0.3s both;
+    }
+    .hero-eyebrow {
+      font-family: 'Space Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 6px;
+      text-transform: uppercase;
+      color: #4ECDC4;
+      margin-bottom: 32px;
+      animation: pulse 3s infinite;
+    }
+    .hero-title {
+      font-size: clamp(36px, 8vw, 80px);
+      font-weight: 900;
+      line-height: 1.05;
+      max-width: 800px;
+      background: linear-gradient(135deg, #e8e6e1 0%, #4ECDC4 50%, #FFE66D 100%);
+      background-clip: text;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 28px;
+    }
+    .hero-subtitle {
+      font-family: 'Sora', sans-serif;
+      font-size: clamp(15px, 2.5vw, 19px);
+      font-weight: 300;
+      color: #999;
+      max-width: 520px;
+      line-height: 1.7;
+      margin: 0 auto 40px;
+    }
+    .hero-scroll-line {
+      width: 1px;
+      height: 80px;
+      background: linear-gradient(to bottom, #4ECDC4, transparent);
+      margin: 0 auto;
+      animation: float 3s ease-in-out infinite;
+    }
+    .hero-scroll-label {
+      position: absolute;
+      bottom: 30px;
+      font-family: 'Space Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 3px;
+      color: #444;
+      text-transform: uppercase;
+    }
+
+    /* ---- The Idea ---- */
+    .section-idea {
+      padding: 120px 24px;
+      max-width: 700px;
+      margin: 0 auto;
+    }
+    .section-idea h2 {
+      font-size: clamp(26px, 5vw, 42px);
+      font-weight: 700;
+      line-height: 1.2;
+      margin-bottom: 28px;
+    }
+    .section-idea p {
+      font-family: 'Sora', sans-serif;
+      font-size: 16px;
+      font-weight: 300;
+      color: #888;
+      line-height: 1.8;
+    }
+
+    /* ---- Divider ---- */
+    .section-divider {
+      height: 1px;
+      max-width: 200px;
+      margin: 0 auto;
+      background: linear-gradient(90deg, transparent, #4ECDC4, transparent);
+      border: none;
+    }
+
+    /* ---- 4 Phases ---- */
+    .section-roadmap {
+      padding: 120px 24px;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+    .section-roadmap h2 {
+      font-size: clamp(26px, 5vw, 42px);
+      font-weight: 700;
+      margin-bottom: 64px;
+    }
+    .phases-list {
+      display: flex;
+      flex-direction: column;
+      gap: 48px;
+      list-style: none;
+    }
+    .phase-card {
+      display: flex;
+      gap: 24px;
+      padding: 32px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      backdrop-filter: blur(10px);
+      position: relative;
+      overflow: hidden;
+    }
+    .phase-accent {
+      position: absolute;
+      top: 0; left: 0;
+      width: 3px; height: 100%;
+      border-radius: 3px;
+    }
+    .phase-icon-col {
+      min-width: 60px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+    .phase-icon {
+      font-size: 32px;
+    }
+    .phase-num {
+      font-family: 'Space Mono', monospace;
+      font-size: 28px;
+      font-weight: 700;
+      opacity: 0.3;
+    }
+    .phase-body h3 {
+      font-family: 'Sora', sans-serif;
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    .phase-timeline {
+      font-family: 'Space Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 2px;
+      color: #555;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+    .phase-body p {
+      font-family: 'Sora', sans-serif;
+      font-size: 14px;
+      font-weight: 300;
+      color: #999;
+      line-height: 1.7;
+    }
+
+    /* ---- The Hub ---- */
+    .section-hub {
+      padding: 120px 24px;
+      background: linear-gradient(180deg, transparent, rgba(78, 205, 196, 0.03), transparent);
+      position: relative;
+    }
+    .section-hub-inner {
+      max-width: 700px;
+      margin: 0 auto;
+      text-align: center;
+    }
+    .section-hub h2 {
+      font-size: clamp(26px, 5vw, 42px);
+      font-weight: 700;
+      margin-bottom: 28px;
+      background: linear-gradient(135deg, #C4B5FD, #4ECDC4);
+      background-clip: text;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .section-hub .hub-intro {
+      font-family: 'Sora', sans-serif;
+      font-size: 16px;
+      font-weight: 300;
+      color: #888;
+      line-height: 1.8;
+      margin-bottom: 48px;
+    }
+    .hub-stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 16px;
+      text-align: left;
+      list-style: none;
+    }
+    .hub-stat-card {
+      padding: 24px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+    }
+    .hub-stat-card dt {
+      font-family: 'Space Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 2px;
+      color: #555;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+    .hub-stat-card dd {
+      font-family: 'Playfair Display', serif;
+      font-size: 28px;
+      font-weight: 900;
+      color: #4ECDC4;
+      margin-bottom: 4px;
+    }
+    .hub-stat-sub {
+      font-family: 'Sora', sans-serif;
+      font-size: 12px;
+      color: #666;
+    }
+
+    /* ---- Stakeholders ---- */
+    .section-stakeholders {
+      padding: 120px 24px;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+    .section-stakeholders h2 {
+      font-size: clamp(26px, 5vw, 42px);
+      font-weight: 700;
+      margin-bottom: 20px;
+    }
+    .stakeholders-subline {
+      font-family: 'Sora', sans-serif;
+      font-size: 22px;
+      font-weight: 300;
+      color: #FFE66D;
+      margin-bottom: 64px;
+      opacity: 0.8;
+    }
+    .stakeholders-list {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      list-style: none;
+    }
+    .stakeholder-card {
+      display: flex;
+      align-items: flex-start;
+      gap: 20px;
+      padding: 28px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.02);
+    }
+    .stakeholder-flag {
+      font-size: 32px;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+    .stakeholder-card h3 {
+      font-family: 'Sora', sans-serif;
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .stakeholder-card p {
+      font-family: 'Sora', sans-serif;
+      font-size: 14px;
+      font-weight: 300;
+      color: #999;
+      line-height: 1.6;
+    }
+
+    /* ---- Hard Problems ---- */
+    .section-hard-problems {
+      padding: 120px 24px;
+      background: linear-gradient(180deg, transparent, rgba(255, 107, 107, 0.03), transparent);
+    }
+    .section-hard-problems-inner {
+      max-width: 700px;
+      margin: 0 auto;
+    }
+    .section-hard-problems h2 {
+      font-size: clamp(26px, 5vw, 42px);
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+    .hard-problems-intro {
+      font-family: 'Sora', sans-serif;
+      font-size: 15px;
+      font-weight: 300;
+      color: #666;
+      margin-bottom: 56px;
+      line-height: 1.7;
+    }
+    .hard-problems-list {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      list-style: none;
+    }
+    .hard-problem-card {
+      padding: 28px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid rgba(255, 107, 107, 0.1);
+    }
+    .hard-problem-card h4 {
+      font-family: 'Space Mono', monospace;
+      font-size: 14px;
+      font-weight: 700;
+      color: #FF6B6B;
+      margin-bottom: 10px;
+    }
+    .hard-problem-card p {
+      font-family: 'Sora', sans-serif;
+      font-size: 14px;
+      font-weight: 300;
+      color: #999;
+      line-height: 1.7;
+    }
+
+    /* ---- CTA ---- */
+    .section-cta {
+      padding: 160px 24px;
+      text-align: center;
+      position: relative;
+    }
+    .section-cta h2 {
+      font-size: clamp(28px, 6vw, 56px);
+      font-weight: 900;
+      line-height: 1.1;
+      margin-bottom: 28px;
+      background: linear-gradient(135deg, #FFE66D, #FF6B6B, #C4B5FD, #4ECDC4);
+      background-clip: text;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .section-cta p {
+      font-family: 'Sora', sans-serif;
+      font-size: 16px;
+      font-weight: 300;
+      color: #555;
+      max-width: 400px;
+      margin: 0 auto 40px;
+      line-height: 1.7;
+    }
+    .section-cta .cta-callout {
+      font-family: 'Space Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 4px;
+      color: #333;
+      text-transform: uppercase;
+    }
+
+    /* ---- Footer ---- */
+    footer {
+      padding: 40px 24px;
+      text-align: center;
+      border-top: 1px solid rgba(255, 255, 255, 0.04);
+    }
+    footer p {
+      font-family: 'Space Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 3px;
+      color: #333;
+      text-transform: uppercase;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Grain overlay (decorative, hidden from screen readers) -->
+  <div class="grain-overlay" aria-hidden="true"></div>
+
+  <!-- ============================================================
+       HERO
+  ============================================================ -->
+  <section class="hero" aria-label="Introduction">
+    <!-- Parallax grid background -->
+    <div class="hero-grid" id="hero-grid" aria-hidden="true"></div>
+    <!-- Scanline effect -->
+    <div class="hero-scanline" aria-hidden="true"></div>
+
+    <div class="hero-content">
+      <p class="hero-eyebrow">A Thought Experiment</p>
+
+      <h1 class="hero-title">What if we could engineer peace?</h1>
+
+      <p class="hero-subtitle">
+        A plan to end the war in Ukraine by building the world's first geopolitically neutral innovation hub.
+      </p>
+
+      <div class="hero-scroll-line" aria-hidden="true"></div>
+    </div>
+
+    <p class="hero-scroll-label" aria-hidden="true">Scroll to explore ↓</p>
+  </section>
+
+  <!-- ============================================================
+       THE IDEA
+  ============================================================ -->
+  <section class="section-idea" id="the-idea" aria-labelledby="idea-heading">
+    <div data-fade data-direction="up">
+      <p class="label-mono" style="color: #4ECDC4;">The Idea</p>
+      <h2 id="idea-heading">Create a new country from the contested territories.</h2>
+      <p>
+        A UN-governed, BRICS-backed, permanently neutral buffer state — with a Silicon Valley &times; Singapore tech hub at its center. Companies buy land to build there. The revenue rebuilds Ukraine. Innovation replaces destruction. Everyone wins something. Nobody wins everything.
+      </p>
+    </div>
+  </section>
+
+  <hr class="section-divider" aria-hidden="true">
+
+  <!-- ============================================================
+       4 PHASES
+  ============================================================ -->
+  <section class="section-roadmap" id="roadmap" aria-labelledby="roadmap-heading">
+    <div data-fade data-direction="up">
+      <p class="label-mono" style="color: #4ECDC4;">The Roadmap</p>
+      <h2 id="roadmap-heading">Four phases to peace.</h2>
+    </div>
+
+    <ol class="phases-list">
+      <!-- PHASE 01 -->
+      <li>
+        <article class="phase-card" data-fade data-direction="left" style="--delay: 0s;">
+          <div class="phase-accent" style="background: #4ECDC4;" aria-hidden="true"></div>
+          <div class="phase-icon-col">
+            <span class="phase-icon" aria-hidden="true">🕊️</span>
+            <span class="phase-num" style="color: #4ECDC4;">01</span>
+          </div>
+          <div class="phase-body">
+            <h3 style="color: #4ECDC4;">Ceasefire</h3>
+            <p class="phase-timeline"><time>Year 0–1</time></p>
+            <p>UN takes over contested territories. BRICS supplies peacekeepers — Brazil and India lead. Russia withdraws heavy weapons. The guns go silent.</p>
+          </div>
+        </article>
+      </li>
+
+      <!-- PHASE 02 -->
+      <li>
+        <article class="phase-card" data-fade data-direction="right" style="--delay: 0.1s;">
+          <div class="phase-accent" style="background: #FFE66D;" aria-hidden="true"></div>
+          <div class="phase-icon-col">
+            <span class="phase-icon" aria-hidden="true">🗳️</span>
+            <span class="phase-num" style="color: #FFE66D;">02</span>
+          </div>
+          <div class="phase-body">
+            <h3 style="color: #FFE66D;">Referendum</h3>
+            <p class="phase-timeline"><time>Year 1–2</time></p>
+            <p>Oblast by oblast, the people decide: rejoin Ukraine, join Russia, or form the new neutral state. International observers guarantee integrity.</p>
+          </div>
+        </article>
+      </li>
+
+      <!-- PHASE 03 -->
+      <li>
+        <article class="phase-card" data-fade data-direction="left" style="--delay: 0.2s;">
+          <div class="phase-accent" style="background: #FF6B6B;" aria-hidden="true"></div>
+          <div class="phase-icon-col">
+            <span class="phase-icon" aria-hidden="true">🏛️</span>
+            <span class="phase-num" style="color: #FF6B6B;">03</span>
+          </div>
+          <div class="phase-body">
+            <h3 style="color: #FF6B6B;">State Formation</h3>
+            <p class="phase-timeline"><time>Year 2–4</time></p>
+            <p>Territories that vote for neutrality form a new country. Permanent neutrality in the constitution. Demilitarized. Dual language. A fresh start.</p>
+          </div>
+        </article>
+      </li>
+
+      <!-- PHASE 04 -->
+      <li>
+        <article class="phase-card" data-fade data-direction="right" style="--delay: 0.3s;">
+          <div class="phase-accent" style="background: #C4B5FD;" aria-hidden="true"></div>
+          <div class="phase-icon-col">
+            <span class="phase-icon" aria-hidden="true">🚀</span>
+            <span class="phase-num" style="color: #C4B5FD;">04</span>
+          </div>
+          <div class="phase-body">
+            <h3 style="color: #C4B5FD;">The Hub Goes Live</h3>
+            <p class="phase-timeline"><time>Year 3–10+</time></p>
+            <p>A tax-free innovation zone rises. Land sales fund Ukraine's reconstruction. The world's first geopolitically neutral tech ecosystem is born.</p>
+          </div>
+        </article>
+      </li>
+    </ol>
+  </section>
+
+  <!-- ============================================================
+       THE HUB
+  ============================================================ -->
+  <section class="section-hub" id="the-hub" aria-labelledby="hub-heading">
+    <div class="section-hub-inner">
+      <div data-fade data-direction="up">
+        <p class="label-mono" style="color: #C4B5FD;">The Killer Feature</p>
+        <h2 id="hub-heading">A DMZ for Innovation</h2>
+      </div>
+
+      <div data-fade data-direction="up" style="--delay: 0.15s;">
+        <p class="hub-intro">
+          The only place on Earth where American, Chinese, European, Indian, and Brazilian tech companies can co-locate and build — without geopolitical friction.
+        </p>
+      </div>
+
+      <dl class="hub-stats">
+        <div class="hub-stat-card" data-fade data-direction="up" style="--delay: 0.1s;">
+          <dt>Corporate Tax</dt>
+          <dd>0%</dd>
+          <p class="hub-stat-sub">for 10 years</p>
+        </div>
+        <div class="hub-stat-card" data-fade data-direction="up" style="--delay: 0.2s;">
+          <dt>Hiring Rule</dt>
+          <dd>30%+</dd>
+          <p class="hub-stat-sub">local or regional hires</p>
+        </div>
+        <div class="hub-stat-card" data-fade data-direction="up" style="--delay: 0.3s;">
+          <dt>Sandbox</dt>
+          <dd>AI &middot; Bio &middot; Fin</dd>
+          <p class="hub-stat-sub">Singapore-style regulation</p>
+        </div>
+        <div class="hub-stat-card" data-fade data-direction="up" style="--delay: 0.4s;">
+          <dt>University</dt>
+          <dd>New</dd>
+          <p class="hub-stat-sub">KAUST-scale, land-sale funded</p>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       STAKEHOLDER EXCHANGE
+  ============================================================ -->
+  <section class="section-stakeholders" id="stakeholders" aria-labelledby="stakeholders-heading">
+    <div data-fade data-direction="up">
+      <p class="label-mono" style="color: #FFE66D;">The Exchange</p>
+      <h2 id="stakeholders-heading">Nobody wins everything.</h2>
+      <p class="stakeholders-subline">Everybody wins something.</p>
+    </div>
+
+    <ul class="stakeholders-list">
+      <li>
+        <article class="stakeholder-card" data-fade data-direction="up" style="--delay: 0s; border: 1px solid rgba(59,130,246,0.08); border-left: 3px solid #3B82F6;">
+          <span class="stakeholder-flag" role="img" aria-label="Ukraine flag">🇺🇦</span>
+          <div>
+            <h3 style="color: #3B82F6;">Ukraine</h3>
+            <p>EU membership. Reconstruction fully funded. The war ends.</p>
+          </div>
+        </article>
+      </li>
+      <li>
+        <article class="stakeholder-card" data-fade data-direction="up" style="--delay: 0.1s; border: 1px solid rgba(239,68,68,0.08); border-left: 3px solid #EF4444;">
+          <span class="stakeholder-flag" role="img" aria-label="Russia flag">🇷🇺</span>
+          <div>
+            <h3 style="color: #EF4444;">Russia</h3>
+            <p>Sanctions relief. Hub access. Black Sea ports. A face-saving exit.</p>
+          </div>
+        </article>
+      </li>
+      <li>
+        <article class="stakeholder-card" data-fade data-direction="up" style="--delay: 0.2s; border: 1px solid rgba(16,185,129,0.08); border-left: 3px solid #10B981;">
+          <span class="stakeholder-flag" role="img" aria-label="Globe representing BRICS nations">🌍</span>
+          <div>
+            <h3 style="color: #10B981;">BRICS</h3>
+            <p>Proves it can broker peace, not just trade. Europe/Asia foothold.</p>
+          </div>
+        </article>
+      </li>
+      <li>
+        <article class="stakeholder-card" data-fade data-direction="up" style="--delay: 0.3s; border: 1px solid rgba(139,92,246,0.08); border-left: 3px solid #8B5CF6;">
+          <span class="stakeholder-flag" role="img" aria-label="European Union flag">🇪🇺</span>
+          <div>
+            <h3 style="color: #8B5CF6;">Europe</h3>
+            <p>War ends. Refugees return. Energy stabilizes. Tech hub next door.</p>
+          </div>
+        </article>
+      </li>
+    </ul>
+  </section>
+
+  <!-- ============================================================
+       HARD PROBLEMS
+  ============================================================ -->
+  <section class="section-hard-problems" id="hard-problems" aria-labelledby="hard-problems-heading">
+    <div class="section-hard-problems-inner">
+      <div data-fade data-direction="up">
+        <p class="label-mono" style="color: #FF6B6B;">The Hard Part</p>
+        <h2 id="hard-problems-heading">This breaks on four things.</h2>
+        <p class="hard-problems-intro">I'm not naive. Here are the problems — and possible answers.</p>
+      </div>
+
+      <ul class="hard-problems-list">
+        <li>
+          <div class="hard-problem-card" data-fade data-direction="up" style="--delay: 0s;">
+            <h4>Crimea?</h4>
+            <p>50-year Russian lease on Sevastopol — like Guantánamo, but consensual.</p>
+          </div>
+        </li>
+        <li>
+          <div class="hard-problem-card" data-fade data-direction="up" style="--delay: 0.12s;">
+            <h4>Rewarding aggression?</h4>
+            <p>The people themselves choose in a free vote. Russia gets nothing — a third party does.</p>
+          </div>
+        </li>
+        <li>
+          <div class="hard-problem-card" data-fade data-direction="up" style="--delay: 0.24s;">
+            <h4>Nuclear umbrella?</h4>
+            <p>France extends its deterrent to European NATO. The conversation is already happening.</p>
+          </div>
+        </li>
+        <li>
+          <div class="hard-problem-card" data-fade data-direction="up" style="--delay: 0.36s;">
+            <h4>Who brokers it?</h4>
+            <p>Brazil + India + Turkey troika. Non-aligned, credible, no military skin in the game.</p>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       CTA / CLOSING
+  ============================================================ -->
+  <section class="section-cta" aria-label="Closing thought">
+    <div data-fade data-direction="up">
+      <h2>Naive fantasy — or the only exit left?</h2>
+      <p>The world won't get peace by doing the same things that started the war.</p>
+      <p class="cta-callout">What are we missing? Let's talk.</p>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       FOOTER
+  ============================================================ -->
+  <footer>
+    <p>A thought experiment &middot; 2026</p>
+  </footer>
+
+  <script>
+    // Hero parallax — shift grid on scroll
+    const heroGrid = document.getElementById('hero-grid');
+    window.addEventListener('scroll', function () {
+      heroGrid.style.transform = 'translateY(' + window.scrollY * 0.15 + 'px)';
+    }, { passive: true });
+
+    // FadeSection — reveal elements as they enter the viewport
+    const observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('[data-fade]').forEach(function (el) {
+      observer.observe(el);
+    });
+  </script>
+
+</body>
+</html>
