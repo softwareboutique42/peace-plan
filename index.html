@@ -21,7 +21,7 @@
   <meta name="twitter:title" content="What if we could engineer peace? | A Ukraine War Exit Plan">
   <meta name="twitter:description" content="Four phases: ceasefire, referendum, state formation, and a geopolitically neutral tech hub.">
 
-  <!-- Favicon (inline SVG emoji, zero extra files) -->
+  <!-- Favicon -->
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🕊️</text></svg>">
 
   <!-- JSON-LD Structured Data -->
@@ -109,6 +109,21 @@
     [data-fade][data-direction="right"] { transform: translateX(60px); }
     [data-fade][data-direction="none"]  { transform: translateY(30px); }
     [data-fade].visible { opacity: 1; transform: translate(0, 0); }
+
+    /* ---- Reading progress bar ---- */
+    #progress-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 2px;
+      width: 0%;
+      background: #4ECDC4;
+      z-index: 10000;
+      transition: width 0.08s linear;
+      pointer-events: none;
+      /* Subtle glow so it reads against dark backgrounds */
+      box-shadow: 0 0 8px rgba(78, 205, 196, 0.5);
+    }
 
     /* ---- Grain overlay ---- */
     .grain-overlay {
@@ -258,6 +273,13 @@
       backdrop-filter: blur(10px);
       position: relative;
       overflow: hidden;
+      /* Hover glow transition */
+      transition: box-shadow 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+                  border-color 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .phase-card:hover {
+      box-shadow: 0 8px 60px var(--phase-color, rgba(78, 205, 196, 0.08));
+      border-color: rgba(255, 255, 255, 0.1);
     }
     .phase-accent {
       position: absolute;
@@ -397,6 +419,11 @@
       padding: 28px;
       border-radius: 14px;
       background: rgba(255, 255, 255, 0.02);
+      /* Hover transition */
+      transition: background 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .stakeholder-card:hover {
+      background: rgba(255, 255, 255, 0.04);
     }
     .stakeholder-flag {
       font-size: 32px;
@@ -450,6 +477,13 @@
       border-radius: 14px;
       background: rgba(255, 255, 255, 0.02);
       border: 1px solid rgba(255, 107, 107, 0.1);
+      /* Hover transition */
+      transition: border-color 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+                  background  0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .hard-problem-card:hover {
+      border-color: rgba(255, 107, 107, 0.25);
+      background: rgba(255, 107, 107, 0.03);
     }
     .hard-problem-card h4 {
       font-family: 'Space Mono', monospace;
@@ -464,6 +498,11 @@
       font-weight: 300;
       color: #999;
       line-height: 1.7;
+      /* Answer brightens when you pause on the question */
+      transition: color 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .hard-problem-card:hover p {
+      color: #c4c2bc;
     }
 
     /* ---- CTA ---- */
@@ -472,7 +511,8 @@
       text-align: center;
       position: relative;
     }
-    .section-cta h2 {
+    /* Split headline — "Naive fantasy —" then "or the only exit left?" with a beat */
+    .cta-split-headline {
       font-size: clamp(28px, 6vw, 56px);
       font-weight: 900;
       line-height: 1.1;
@@ -481,6 +521,9 @@
       background-clip: text;
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
+    }
+    .cta-split-headline span {
+      display: block;
     }
     .section-cta p {
       font-family: 'Sora', sans-serif;
@@ -512,9 +555,27 @@
       color: #333;
       text-transform: uppercase;
     }
+
+    /* ---- Reduced motion ---- */
+    @media (prefers-reduced-motion: reduce) {
+      [data-fade]         { transition-duration: 0.01ms !important; }
+      #progress-bar       { transition: none; }
+      .hero-content       { animation-duration: 0.01ms !important; }
+      .hero-eyebrow       { animation: none; }
+      .hero-scroll-line   { animation: none; }
+      .grain-overlay      { animation: none; }
+      .hero-scanline      { animation: none; }
+      .phase-card,
+      .hard-problem-card,
+      .hard-problem-card p,
+      .stakeholder-card   { transition: none; }
+    }
   </style>
 </head>
 <body>
+
+  <!-- Reading progress bar -->
+  <div id="progress-bar" aria-hidden="true"></div>
 
   <!-- Grain overlay (decorative, hidden from screen readers) -->
   <div class="grain-overlay" aria-hidden="true"></div>
@@ -523,9 +584,7 @@
        HERO
   ============================================================ -->
   <section class="hero" aria-label="Introduction">
-    <!-- Parallax grid background -->
     <div class="hero-grid" id="hero-grid" aria-hidden="true"></div>
-    <!-- Scanline effect -->
     <div class="hero-scanline" aria-hidden="true"></div>
 
     <div class="hero-content">
@@ -570,7 +629,8 @@
     <ol class="phases-list">
       <!-- PHASE 01 -->
       <li>
-        <article class="phase-card" data-fade data-direction="left" style="--delay: 0s;">
+        <article class="phase-card" data-fade data-direction="left"
+                 style="--delay: 0s; --phase-color: rgba(78, 205, 196, 0.12);">
           <div class="phase-accent" style="background: #4ECDC4;" aria-hidden="true"></div>
           <div class="phase-icon-col">
             <span class="phase-icon" aria-hidden="true">🕊️</span>
@@ -586,7 +646,8 @@
 
       <!-- PHASE 02 -->
       <li>
-        <article class="phase-card" data-fade data-direction="right" style="--delay: 0.1s;">
+        <article class="phase-card" data-fade data-direction="right"
+                 style="--delay: 0.1s; --phase-color: rgba(255, 230, 109, 0.10);">
           <div class="phase-accent" style="background: #FFE66D;" aria-hidden="true"></div>
           <div class="phase-icon-col">
             <span class="phase-icon" aria-hidden="true">🗳️</span>
@@ -602,7 +663,8 @@
 
       <!-- PHASE 03 -->
       <li>
-        <article class="phase-card" data-fade data-direction="left" style="--delay: 0.2s;">
+        <article class="phase-card" data-fade data-direction="left"
+                 style="--delay: 0.2s; --phase-color: rgba(255, 107, 107, 0.10);">
           <div class="phase-accent" style="background: #FF6B6B;" aria-hidden="true"></div>
           <div class="phase-icon-col">
             <span class="phase-icon" aria-hidden="true">🏛️</span>
@@ -618,7 +680,8 @@
 
       <!-- PHASE 04 -->
       <li>
-        <article class="phase-card" data-fade data-direction="right" style="--delay: 0.3s;">
+        <article class="phase-card" data-fade data-direction="right"
+                 style="--delay: 0.3s; --phase-color: rgba(196, 181, 253, 0.10);">
           <div class="phase-accent" style="background: #C4B5FD;" aria-hidden="true"></div>
           <div class="phase-icon-col">
             <span class="phase-icon" aria-hidden="true">🚀</span>
@@ -651,14 +714,15 @@
       </div>
 
       <dl class="hub-stats">
+        <!-- data-counter-target / from / suffix trigger the count-up animation -->
         <div class="hub-stat-card" data-fade data-direction="up" style="--delay: 0.1s;">
           <dt>Corporate Tax</dt>
-          <dd>0%</dd>
+          <dd data-counter-target="0" data-counter-from="25" data-counter-suffix="%">0%</dd>
           <p class="hub-stat-sub">for 10 years</p>
         </div>
         <div class="hub-stat-card" data-fade data-direction="up" style="--delay: 0.2s;">
           <dt>Hiring Rule</dt>
-          <dd>30%+</dd>
+          <dd data-counter-target="30" data-counter-from="0" data-counter-suffix="%+">30%+</dd>
           <p class="hub-stat-sub">local or regional hires</p>
         </div>
         <div class="hub-stat-card" data-fade data-direction="up" style="--delay: 0.3s;">
@@ -687,7 +751,8 @@
 
     <ul class="stakeholders-list">
       <li>
-        <article class="stakeholder-card" data-fade data-direction="up" style="--delay: 0s; border: 1px solid rgba(59,130,246,0.08); border-left: 3px solid #3B82F6;">
+        <article class="stakeholder-card" data-fade data-direction="up"
+                 style="--delay: 0s; border: 1px solid rgba(59,130,246,0.08); border-left: 3px solid #3B82F6;">
           <span class="stakeholder-flag" role="img" aria-label="Ukraine flag">🇺🇦</span>
           <div>
             <h3 style="color: #3B82F6;">Ukraine</h3>
@@ -696,7 +761,8 @@
         </article>
       </li>
       <li>
-        <article class="stakeholder-card" data-fade data-direction="up" style="--delay: 0.1s; border: 1px solid rgba(239,68,68,0.08); border-left: 3px solid #EF4444;">
+        <article class="stakeholder-card" data-fade data-direction="up"
+                 style="--delay: 0.1s; border: 1px solid rgba(239,68,68,0.08); border-left: 3px solid #EF4444;">
           <span class="stakeholder-flag" role="img" aria-label="Russia flag">🇷🇺</span>
           <div>
             <h3 style="color: #EF4444;">Russia</h3>
@@ -705,7 +771,8 @@
         </article>
       </li>
       <li>
-        <article class="stakeholder-card" data-fade data-direction="up" style="--delay: 0.2s; border: 1px solid rgba(16,185,129,0.08); border-left: 3px solid #10B981;">
+        <article class="stakeholder-card" data-fade data-direction="up"
+                 style="--delay: 0.2s; border: 1px solid rgba(16,185,129,0.08); border-left: 3px solid #10B981;">
           <span class="stakeholder-flag" role="img" aria-label="Globe representing BRICS nations">🌍</span>
           <div>
             <h3 style="color: #10B981;">BRICS</h3>
@@ -714,7 +781,8 @@
         </article>
       </li>
       <li>
-        <article class="stakeholder-card" data-fade data-direction="up" style="--delay: 0.3s; border: 1px solid rgba(139,92,246,0.08); border-left: 3px solid #8B5CF6;">
+        <article class="stakeholder-card" data-fade data-direction="up"
+                 style="--delay: 0.3s; border: 1px solid rgba(139,92,246,0.08); border-left: 3px solid #8B5CF6;">
           <span class="stakeholder-flag" role="img" aria-label="European Union flag">🇪🇺</span>
           <div>
             <h3 style="color: #8B5CF6;">Europe</h3>
@@ -767,13 +835,20 @@
 
   <!-- ============================================================
        CTA / CLOSING
+       "Naive fantasy —" arrives first. "or the only exit left?" follows
+       half a second later — a rhetorical pause baked into the DOM.
   ============================================================ -->
   <section class="section-cta" aria-label="Closing thought">
-    <div data-fade data-direction="up">
-      <h2>Naive fantasy — or the only exit left?</h2>
-      <p>The world won't get peace by doing the same things that started the war.</p>
-      <p class="cta-callout">What are we missing? Let's talk.</p>
-    </div>
+    <h2 class="cta-split-headline">
+      <span data-fade data-direction="up">Naive fantasy</span>
+      <span data-fade data-direction="up" style="--delay: 0.5s;">or the only exit left?</span>
+    </h2>
+    <p data-fade data-direction="up" style="--delay: 0.9s;">
+      The world won't get peace by doing the same things that started the war.
+    </p>
+    <p class="cta-callout" data-fade data-direction="none" style="--delay: 1.3s;">
+      What are we missing? Let's talk.
+    </p>
   </section>
 
   <!-- ============================================================
@@ -784,17 +859,52 @@
   </footer>
 
   <script>
-    // Hero parallax — shift grid on scroll
+    // ── Reading progress bar ──────────────────────────────────────
+    const progressBar = document.getElementById('progress-bar');
+    function updateProgress() {
+      const total = document.documentElement.scrollHeight - window.innerHeight;
+      if (total > 0) {
+        progressBar.style.width = (window.scrollY / total * 100) + '%';
+      }
+    }
+    window.addEventListener('scroll', updateProgress, { passive: true });
+
+    // ── Hero parallax ────────────────────────────────────────────
     const heroGrid = document.getElementById('hero-grid');
     window.addEventListener('scroll', function () {
       heroGrid.style.transform = 'translateY(' + window.scrollY * 0.15 + 'px)';
     }, { passive: true });
 
-    // FadeSection — reveal elements as they enter the viewport
+    // ── Counter animation (easeOutQuart) ─────────────────────────
+    function animateCounter(el) {
+      const target   = parseFloat(el.dataset.counterTarget);
+      const from     = parseFloat(el.dataset.counterFrom || 0);
+      const suffix   = el.dataset.counterSuffix || '';
+      const duration = 1400;
+      const startTime = performance.now();
+
+      function easeOutQuart(t) { return 1 - Math.pow(1 - t, 4); }
+
+      function tick(now) {
+        const elapsed  = now - startTime;
+        const progress = Math.min(elapsed / duration, 1);
+        const value    = Math.round(from + (target - from) * easeOutQuart(progress));
+        el.textContent = value + suffix;
+        if (progress < 1) requestAnimationFrame(tick);
+      }
+
+      requestAnimationFrame(tick);
+    }
+
+    // ── Scroll-reveal + counter trigger ──────────────────────────
     const observer = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
         if (entry.isIntersecting) {
           entry.target.classList.add('visible');
+
+          // Trigger any counters inside this element
+          entry.target.querySelectorAll('[data-counter-target]').forEach(animateCounter);
+
           observer.unobserve(entry.target);
         }
       });
@@ -803,6 +913,21 @@
     document.querySelectorAll('[data-fade]').forEach(function (el) {
       observer.observe(el);
     });
+
+    // ── Developer console easter egg ─────────────────────────────
+    // For the curious builders in the audience.
+    console.log(
+      '%c🕊️  Engineering Peace',
+      'font-size:15px; font-weight:bold; color:#4ECDC4; font-family:monospace;'
+    );
+    console.log(
+      '%cYou found the source.\n\n' +
+      '  Full plan + history → github.com/softwareboutique42/peace-plan\n' +
+      '  Got a better proposal? Open an issue.\n\n' +
+      '  The world won\'t get peace by doing the\n' +
+      '  same things that started the war.',
+      'color:#666; font-family:monospace; font-size:12px; line-height:2;'
+    );
   </script>
 
 </body>

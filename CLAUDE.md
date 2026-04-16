@@ -65,3 +65,27 @@ Only `index.html`, `robots.txt`, and `sitemap.xml` are deployed. After first dep
 ## Source Reference
 
 `peace-plan.jsx` is the original React component this page was converted from. It is not served — keep it as a content reference only.
+
+## Design Context
+
+### Users
+Tech-savvy, intellectually curious readers — the startup and engineering community who approach hard global problems as systems design challenges. They arrive skeptical, read carefully, and leave either sharing the idea or debating it. The page must feel like it was made by someone as smart as they are.
+
+### Brand Personality
+**Three words:** Hopeful · Urgent · Bold
+
+Voice: confident and direct, not academic. Proposes the unconventional without apologizing for it. Treats the reader as an intelligent peer.
+
+Emotional goal: the reader should finish feeling that this idea is *serious*, *possible*, and *worth spreading*.
+
+### Aesthetic Direction
+Dark editorial meets technical precision. Delight strategy is **emotionally resonant** — every added moment should feel earned. Nothing playful; everything deliberate. Closer to how a great documentary pauses on a single frame than to how a SaaS app celebrates a click.
+
+**Anti-references:** No confetti, no bouncing icons, no gamification.
+
+### Design Principles
+1. **Gravity earns trust.** Animations should feel like they took effort to arrive — deliberate deceleration, no snappy bounces.
+2. **Let silence work.** The best delight moments create a beat — a pause, a number that counts up, a line that fades in alone.
+3. **Reward reading.** Curious readers who scroll slowly and hover should discover more than passive readers.
+4. **Copy is the hero.** Design should serve the words, not compete with them.
+5. **Nothing for nothing.** Every added element must earn its place by deepening the emotional impact of the content near it.
